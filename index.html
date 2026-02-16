@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smoke-Ash — Официальный сайт</title>
+
+<style>
+  :root{
+    --bg:#0b0f1a;
+    --card:rgba(16,22,40,.72);
+    --line:rgba(255,255,255,.10);
+    --text:#f4f7ff;
+    --muted:rgba(244,247,255,.72);
+    --glow1:#7c5cff;
+    --glow2:#00d4ff;
+    --glow3:#ff2bd6;
+    --shadow: 0 22px 70px rgba(0,0,0,.45);
+    --radius:22px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Segoe UI, Roboto, Arial, sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 600px at 15% 10%, rgba(124,92,255,.40), transparent 55%),
+      radial-gradient(900px 600px at 85% 15%, rgba(0,212,255,.30), transparent 55%),
+      radial-gradient(900px 600px at 50% 95%, rgba(255,43,214,.18), transparent 60%),
+      linear-gradient(180deg, #060812 0%, var(--bg) 35%, #050711 100%);
+    overflow-x:hidden;
+  }
+
+  /* subtle moving grain */
+  body:before{
+    content:"";
+    position:fixed; inset:-40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    pointer-events:none;
+    opacity:.35;
+  }
+
+  .wrap{
+    width:min(980px, 92%);
+    margin:0 auto;
+    padding:56px 0 70px;
+  }
+
+  .hero{
+    position:relative;
+    border-radius: calc(var(--radius) + 8px);
+    overflow:hidden;
+    box-shadow: var(--shadow);
+    border:1px solid rgba(255,255,255,.12);
+    background:
+      radial-gradient(1200px 500px at 20% 0%, rgba(124,92,255,.35), transparent 55%),
+      radial-gradient(900px 500px at 95% 20%, rgba(0,212,255,.28), transparent 55%),
+      radial-gradient(900px 500px at 35% 110%, rgba(255,43,214,.20), transparent 60%),
+      linear-gradient(180deg, rgba(20,26,52,.86) 0%, rgba(10,14,28,.86) 100%);
+  }
+
+  .hero:after{
+    content:"";
+    position:absolute; inset:-2px;
+    background: linear-gradient(135deg,
+      rgba(124,92,255,.55),
+      rgba(0,212,255,.35),
+      rgba(255,43,214,.35)
+    );
+    filter: blur(30px);
+    opacity:.35;
+    pointer-events:none;
+  }
+
+  .inner{
+    position:relative;
+    z-index:2;
+    padding:30px 26px 26px;
+    display:grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap:18px;
+    align-items:start;
+  }
+
+  .brandline{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+
+  .logo{
+    width:40px; height:40px;
+    border-radius:14px;
+    display:grid; place-items:center;
+    background: linear-gradient(135deg, var(--glow1), var(--glow2));
+    color:#050711;
+    font-weight:1000;
+    letter-spacing:.3px;
+    box-shadow: 0 10px 30px rgba(124,92,255,.25);
+  }
+
+  h1{
+    margin:0;
+    font-size: 48px;
+    line-height:1.02;
+    letter-spacing:-0.8px;
+  }
+
+  .titleGrad{
+    background: linear-gradient(90deg, #ffffff 0%, #b9c6ff 20%, #8be7ff 55%, #ffd2f6 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .sub{
+    margin:12px 0 18px;
+    font-size:18px;
+    color:var(--muted);
+    max-width: 56ch;
+  }
+
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin: 0 0 18px;
+  }
+
+  .chip{
+    padding:10px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    font-weight:800;
+    font-size:13px;
+    color: rgba(244,247,255,.92);
+    backdrop-filter: blur(10px);
+  }
+
+  .ctaRow{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-top: 8px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:16px 22px;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:900;
+    letter-spacing:.2px;
+    transition: transform .12s ease, box-shadow .2s ease, opacity .2s ease;
+    user-select:none;
+  }
+
+  .btnPrimary{
+    color:#070814;
+    background: linear-gradient(90deg, var(--glow1), var(--glow2), var(--glow3));
+    box-shadow: 0 16px 40px rgba(0,212,255,.18), 0 12px 34px rgba(124,92,255,.18);
+  }
+
+  .btnPrimary:hover{
+    transform: translateY(-1px) scale(1.01);
+    box-shadow: 0 20px 55px rgba(0,212,255,.26), 0 16px 44px rgba(255,43,214,.18);
+  }
+
+  .btnGhost{
+    color: rgba(244,247,255,.92);
+    background: rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow: 0 10px 26px rgba(0,0,0,.18);
+  }
+
+  .btnGhost:hover{
+    transform: translateY(-1px);
+    opacity:.95;
+  }
+
+  .sideCard{
+    background: rgba(0,0,0,.20);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: var(--radius);
+    padding:16px;
+    backdrop-filter: blur(12px);
+  }
+
+  .sideTitle{
+    font-weight:1000;
+    margin:0 0 10px;
+    font-size:14px;
+    letter-spacing:.25px;
+    color: rgba(244,247,255,.92);
+  }
+
+  .stat{
+    display:grid;
+    gap:10px;
+  }
+
+  .statRow{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 12px;
+    border-radius:16px;
+    background: rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.10);
+  }
+
+  .k{
+    font-size:12px;
+    color: rgba(244,247,255,.70);
+    font-weight:800;
+  }
+
+  .v{
+    font-size:12px;
+    font-weight:1000;
+    color: rgba(244,247,255,.95);
+  }
+
+  .divider{
+    height:1px;
+    background: rgba(255,255,255,.12);
+    margin:14px 0;
+  }
+
+  .note{
+    margin:0;
+    font-size:12px;
+    color: rgba(244,247,255,.65);
+    line-height:1.4;
+  }
+
+  .footer{
+    text-align:center;
+    margin-top:18px;
+    color: rgba(244,247,255,.55);
+    font-size:12px;
+  }
+
+  /* mobile */
+  @media (max-width: 860px){
+    .inner{grid-template-columns:1fr}
+    h1{font-size:40px}
+  }
+  @media (max-width: 420px){
+    h1{font-size:34px}
+    .btn{width:100%}
+    .ctaRow{gap:10px}
+  }
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="inner">
+        <div>
+          <div class="brandline">
+            <div class="logo">SA</div>
+            <div style="font-weight:900; color:rgba(244,247,255,.85); letter-spacing:.3px;">
+              Официальный сайт
+            </div>
+          </div>
+
+          <h1><span class="titleGrad">Smoke-Ash</span></h1>
+
+          <p class="sub">
+            Официальный сайт. Только оригинальная продукция.<br>
+            Работаем напрямую с поставщиками.
+          </p>
+
+          <div class="chips">
+            <div class="chip">⚡ Быстро отвечаем</div>
+            <div class="chip">📦 Доставка по Украине</div>
+            <div class="chip">🛡️ Проверка перед отправкой</div>
+            <div class="chip">💬 Поддержка 24/7</div>
+          </div>
+
+          <div class="ctaRow">
+            <a class="btn btnPrimary" href="https://t.me/Smoke_Ash_bot">
+              Перейти в Telegram <span style="opacity:.8">→</span>
+            </a>
+            <a class="btn btnGhost" href="https://t.me/Smoke_Ash_bot">
+              Написать в поддержку
+            </a>
+          </div>
+        </div>
+
+        <aside class="sideCard">
+          <p class="sideTitle">Почему это удобно</p>
+          <div class="stat">
+            <div class="statRow">
+              <span class="k">Время ответа</span>
+              <span class="v">~ 2–10 мин</span>
+            </div>
+            <div class="statRow">
+              <span class="k">Оплата / уточнение</span>
+              <span class="v">в Telegram</span>
+            </div>
+            <div class="statRow">
+              <span class="k">Статус заказа</span>
+              <span class="v">моментально</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <p class="note">
+            Если вы пришли по старой ссылке — вы в правильном месте.
+            Нажмите кнопку, чтобы продолжить в Telegram.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="footer">
+      © 2026 Smoke-Ash
+    </div>
+  </div>
+</body>
+</html>
